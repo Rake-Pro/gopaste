@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build ----
-FROM golang:1.27.5 AS build
+FROM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
 WORKDIR /src
 
 # Cache modules first.
@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -o /out/gopaste ./cmd/gopaste
 
 # ---- runtime ----
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 COPY --from=build /out/gopaste /usr/local/bin/gopaste
 EXPOSE 8080
 USER nonroot:nonroot
